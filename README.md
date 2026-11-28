@@ -5,9 +5,9 @@
 # Friday 27 November 2026: 36 stories, 9 regions — Hormuz blockade, EU budget impasse, Riyadh missiles again, Macy's parade off — 13 drawn scenes, map, UTC timeline, date check
 
 A single 1024×1024 front-page image summing up 27 November 2026's world news:
-**36 verified stories** — 3 heroes, 12 mid stories, 17 briefs, 4 micros — drawn in
-print duotone (black ink + one brick-red accent on newsprint), as a newspaper front
-page, not a poster.
+**36 verified stories** — 3 heroes, 12 mid stories, 17 briefs, 4 micros — rendered in
+print duotone — black ink with a single brick-red accent on newsprint — set out as a
+newspaper front page, not a poster.
 
 ## Structure
 
@@ -36,15 +36,17 @@ page, not a poster.
   battery, North Korea halting troops to Russia, Russia refining at a 20-year low.
 - **Micro (4)** — Belgium satellite factory, Latvia drone incursion, Maryland Bay
   Bridge hotline mix-up, FAO–WFP hunger hotspots.
-- **World map** — stylised continents with story locations, plus a UTC timeline
-  of the day and a CLAIMED vs CONFIRMED honesty box.
+- **World map** — simplified continents marking where each story happened, plus a UTC
+  timeline of the day, and a CLAIMED vs CONFIRMED box separating claims from facts.
 
 ## How it is built
 
-`main.ts` (Node 22, stdlib only) validates the bundled `entry.png`
-(PNG signature, CRC-32 chunk walk, IHDR 1024×1024 8-bit RGB, at least one
-IDAT chunk, no duplicate IHDR, IEND with no trailing bytes, ≤ 1 MiB) and
-writes its exact bytes deterministically to `$MAKEFUN_OUTPUT_DIR/entry.png`.
+`main.ts` (Node 22, standard library only) checks the bundled `entry.png`
+before anything is written: PNG signature, a CRC-32 walk over every chunk,
+IHDR 1024×1024 8-bit RGB with compression 0, filter 0 and interlace 0 or 1,
+exactly one IHDR, at least one IDAT chunk, an IEND with no trailing bytes,
+and a file size of at most 1 MiB. It then writes the PNG's exact bytes to
+`$MAKEFUN_OUTPUT_DIR/entry.png`, deterministically.
 
 ## Verification (local)
 
@@ -52,8 +54,8 @@ writes its exact bytes deterministically to `$MAKEFUN_OUTPUT_DIR/entry.png`.
   sha256 `01a446999d99dd8326d37fce575da4727bab010f82b57ea15df4b550efe86bc5`
 - Rendered twice via headless Chrome/CDP: byte-identical, "no truncations";
   checked visually at full size and at 300 px.
-- `main.ts` (fresh, written from scratch for this entry) runs twice with
-  identical output bytes.
+- `main.ts` (rewritten from scratch for this entry, then revised in a second pass)
+  runs twice with identical output bytes.
 - Facts checked against the 27 Nov research (Brent $94.61 +3.5%, 17 tankers
   struck, 2 Riyadh missiles intercepted, Jazan 1 killed, ~980,000 without
   power, trade deficit $149.5bn, Game 3 drawn 60 moves 1.5–1.5, Germany
